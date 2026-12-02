@@ -48,28 +48,23 @@ public class BillCypher extends PathfinderMob {
     public void tick() {
         super.tick();
 
-        // Roda apenas no Servidor para atualizar a IA e os Atributos
         if (!this.level().isClientSide()) {
             boolean estaPerseguindo = this.getTarget() != null && this.getTarget().isAlive();
             this.setAngry(estaPerseguindo);
 
-            // 🧠 ATUALIZAÇÃO DINÂMICA DOS ATRIBUTOS BASEADA NO ESTADO:
             AttributeInstance dano = this.getAttribute(Attributes.ATTACK_DAMAGE);
             AttributeInstance velocidadeVoo = this.getAttribute(Attributes.FLYING_SPEED);
 
             if (dano != null && velocidadeVoo != null) {
                 if (this.isCritical()) {
-                    // MODO RAGE (Fase 3): Muito mais rápido e dano devastador
-                    dano.setBaseValue(95.0D);        // Aumenta o dano de 55 para 95
-                    velocidadeVoo.setBaseValue(1.2D); // Voo super rápido
+                    dano.setBaseValue(95.0D);
+                    velocidadeVoo.setBaseValue(1.2D); 
                 } else if (this.isAngry()) {
-                    // MODO ANGRY (Fase 2): Status intermediários de combate
-                    dano.setBaseValue(55.0D);        // Dano normal de combate
-                    velocidadeVoo.setBaseValue(0.8D); // Voo médio
+                    dano.setBaseValue(55.0D);     
+                    velocidadeVoo.setBaseValue(0.8D); 
                 } else {
-                    // MODO NORMAL (Fase 1): Modo calmo/passivo
                     dano.setBaseValue(20.0D);
-                    velocidadeVoo.setBaseValue(0.4D); // Flutuando devagar
+                    velocidadeVoo.setBaseValue(0.4D); 
                 }
             }
         }
@@ -106,7 +101,6 @@ public class BillCypher extends PathfinderMob {
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers());
     }
 
-    // 🛑 GANTIA DE IMUNIDADE A QUEDA (1.21.1)
     public boolean causeFallDamage(float fallDistance, float damageMultiplier, DamageSource damageSource) {
         return false;
     }
