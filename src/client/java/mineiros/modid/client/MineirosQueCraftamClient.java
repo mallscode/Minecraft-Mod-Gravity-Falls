@@ -1,10 +1,25 @@
 package mineiros.modid.client;
 
+import mineiros.modid.client.mobs.*;
+import mineiros.modid.init.ModEntityTypes;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 
 public class MineirosQueCraftamClient implements ClientModInitializer {
+
 	@Override
 	public void onInitializeClient() {
-		// This entrypoint is suitable for setting up client-specific logic, such as rendering.
+		// 1. Registo dos Modelos 3D (Camadas Geométricas) do Bill Cipher
+		EntityModelLayerRegistry.registerModelLayer(BillCypherModel.LAYER_LOCATION, BillCypherModel::createBodyLayer);
+		EntityModelLayerRegistry.registerModelLayer(BillCypherAngryModel.LAYER_LOCATION, BillCypherAngryModel::createBodyLayer);
+		EntityModelLayerRegistry.registerModelLayer(BillCypherRageModel.LAYER_LOCATION, BillCypherRageModel::createBodyLayer);
+
+		// Registo de outros mobs (como o Hipster Sonhador, se aplicável)
+		EntityModelLayerRegistry.registerModelLayer(HispterSonhador.LAYER_LOCATION, HispterSonhador::createBodyLayer);
+
+		// 2. Conexão do Renderer ao Tipo de Entidade
+		EntityRendererRegistry.register(ModEntityTypes.BILL_CYPHER, BillCypherRenderer::new);
+		EntityRendererRegistry.register(ModEntityTypes.HIPSTER_SONHADOR, HipsterSonhadorRenderer::new);
 	}
 }
