@@ -37,14 +37,12 @@ public class HipsterSonhador extends Monster {
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
 
-        // Prioridade 1: Ataca o alvo corpo a corpo aumentando a velocidade
         this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.8D, false));
 
         this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 1.0D));
         this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, LivingEntity.class, 8.0F, 0.02F));
         this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
 
-        // --- ALVOS E MIRA (targetSelector) ---
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(
                 this,
@@ -60,7 +58,6 @@ public class HipsterSonhador extends Monster {
     public void tick() {
         super.tick();
 
-        // Se a entidade tiver um alvo ativo (jogador ou outro mob), ativa o modo "Sprint"
         if (!this.level().isClientSide()) {
             LivingEntity target = this.getTarget();
             this.setSprinting(target != null && target.isAlive());
