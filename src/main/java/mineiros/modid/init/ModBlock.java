@@ -3,6 +3,7 @@ package mineiros.modid.init;
 import mineiros.modid.MineirosQueCraftam;
 import mineiros.modid.blocks.Barreira;
 import mineiros.modid.blocks.Cadeado;
+import mineiros.modid.blocks.Moldura;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -18,6 +19,7 @@ public class ModBlock {
 
     public static Block BARREIRA;
     public static Block CADEADO;
+    public static Block MOLDURA;
 
     public static void registerModBlocks() {
         // --- 1. REGISTO DA BARREIRA ---
@@ -62,6 +64,27 @@ public class ModBlock {
                 BuiltInRegistries.ITEM,
                 idCadeado,
                 new BlockItem(CADEADO, new Item.Properties().setId(keyItemCadeado))
+        );
+
+        // --- 3. REGISTO DA MOLDURA ---
+        Identifier idMoldura = Identifier.fromNamespaceAndPath(MineirosQueCraftam.MOD_ID, "moldura");
+        ResourceKey<Block> keyBlockMoldura = ResourceKey.create(Registries.BLOCK, idMoldura);
+        ResourceKey<Item> keyItemMoldura = ResourceKey.create(Registries.ITEM, idMoldura);
+
+        MOLDURA = Registry.register(
+                BuiltInRegistries.BLOCK,
+                idMoldura,
+                new Moldura(BlockBehaviour.Properties.of()
+                        .setId(keyBlockMoldura)
+                        .strength(1.5F)
+                        .sound(SoundType.WOOD)
+                        .noOcclusion())
+        );
+
+        Registry.register(
+                BuiltInRegistries.ITEM,
+                idMoldura,
+                new BlockItem(MOLDURA, new Item.Properties().setId(keyItemMoldura))
         );
     }
 }
