@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "mineiros-que-craftam:block/cadeado" },
+    "facing=south": { "model": "mineiros-que-craftam:block/cadeado", "y": 180 },
+    "facing=west":  { "model": "mineiros-que-craftam:block/cadeado", "y": 90 },
+    "facing=east":  { "model": "mineiros-que-craftam:block/cadeado", "y": 270 }
+  }
+}

@@ -10,9 +10,9 @@ import net.minecraft.resources.Identifier;
 
 public class BillCypherRenderer extends MobRenderer<BillCypher, BillCypherRenderState, BillCypherModel<BillCypherRenderState>> {
 
-    private static final Identifier NORMAL_TEXTURE = Identifier.fromNamespaceAndPath(MineirosQueCraftam.MOD_ID, "texture/entity/texture_bill_cypher.png");
-    private static final Identifier ANGRY_TEXTURE = Identifier.fromNamespaceAndPath(MineirosQueCraftam.MOD_ID, "texture/entity/texture_bill_cypher_angry.png");
-    private static final Identifier RAGE_TEXTURE = Identifier.fromNamespaceAndPath(MineirosQueCraftam.MOD_ID, "texture/entity/texture_bill_cypher_rage.png");
+    private static final Identifier NORMAL_TEXTURE = Identifier.fromNamespaceAndPath(MineirosQueCraftam.MOD_ID, "textures/entity/texture_bill_cypher.png");
+    private static final Identifier ANGRY_TEXTURE = Identifier.fromNamespaceAndPath(MineirosQueCraftam.MOD_ID, "textures/entity/texture_bill_cypher_angry.png");
+    private static final Identifier RAGE_TEXTURE = Identifier.fromNamespaceAndPath(MineirosQueCraftam.MOD_ID, "textures/entity/texture_bill_cypher_rage.png");
 
     private final BillCypherAngryModel<BillCypherRenderState> angryModel;
     private final BillCypherRageModel<BillCypherRenderState> rageModel;

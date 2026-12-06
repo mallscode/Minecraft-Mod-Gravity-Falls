@@ -24,7 +24,7 @@ public class HipsterSonhadorRenderer extends MobRenderer<HipsterSonhador, Living
 
     @Override
     public Identifier getTextureLocation(LivingEntityRenderState state) {
-        return Identifier.fromNamespaceAndPath("mineiros-que-craftam", "texture/entity/texture_hipster_sonhador.png");
+        return Identifier.fromNamespaceAndPath("mineiros-que-craftam", "textures/entity/texture_hipster_sonhador.png");
     }
 }
 

@@ -1,10 +1,14 @@
 package mineiros.modid.client;
 
+import mineiros.modid.blocks.Cadeado;
+import mineiros.modid.client.gui.CadeadoScreen;
 import mineiros.modid.client.mobs.*;
+import mineiros.modid.init.ModBlock;
 import mineiros.modid.init.ModEntityTypes;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.Minecraft;
 
 public class MineirosQueCraftamClient implements ClientModInitializer {
 
@@ -21,5 +25,6 @@ public class MineirosQueCraftamClient implements ClientModInitializer {
 		// 2. Conexão do Renderer ao Tipo de Entidade
 		EntityRendererRegistry.register(ModEntityTypes.BILL_CYPHER, BillCypherRenderer::new);
 		EntityRendererRegistry.register(ModEntityTypes.HIPSTER_SONHADOR, HipsterSonhadorRenderer::new);
+		Cadeado.openScreenAction = pos -> Minecraft.getInstance().setScreen(new CadeadoScreen(pos));
 	}
-}
+	}

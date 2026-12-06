@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=south": { "model": "mineiros-que-craftam:block/barreira" },
+    "facing=north": { "model": "mineiros-que-craftam:block/barreira", "y": 180 },
+    "facing=west":  { "model": "mineiros-que-craftam:block/barreira", "y": 90 },
+    "facing=east":  { "model": "mineiros-que-craftam:block/barreira", "y": 270 }
+  }
+}
