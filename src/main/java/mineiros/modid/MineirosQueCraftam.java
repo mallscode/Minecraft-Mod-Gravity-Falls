@@ -13,12 +13,14 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import mineiros.modid.init.ModItem;
 
 public class MineirosQueCraftam implements ModInitializer {
 	public static final String MOD_ID = "mineiros-que-craftam";
 
 	@Override
 	public void onInitialize() {
+		ModItem.registerModItems();
 		ModEntityTypes.registerModEntityTypes();
 		ModEntityTypes.registerAttributes();
 		ModBlock.registerModBlocks();
