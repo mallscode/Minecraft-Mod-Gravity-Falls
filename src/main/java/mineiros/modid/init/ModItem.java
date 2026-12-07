@@ -16,6 +16,7 @@ public class ModItem {
 
     public static Item FACA;
     public static Item GLOCK;
+    public static Item MUNICAO; // 1. Variável da munição declarada
 
     public static void registerModItems() {
         // --- 1. FACA ---
@@ -59,9 +60,19 @@ public class ModItem {
         GLOCK = Registry.register(
                 BuiltInRegistries.ITEM,
                 idGlock,
-                new Item(new Item.Properties()
+                new GlockItem(new Item.Properties()
                         .setId(keyItemGlock)
                         .durability(500))
+        );
+
+        // --- 3. MUNIÇÃO ---
+        Identifier idMunicao = Identifier.fromNamespaceAndPath(MineirosQueCraftam.MOD_ID, "municao");
+        ResourceKey<Item> keyItemMunicao = ResourceKey.create(Registries.ITEM, idMunicao);
+
+        MUNICAO = Registry.register(
+                BuiltInRegistries.ITEM,
+                idMunicao,
+                new Item(new Item.Properties().setId(keyItemMunicao))
         );
     }
 }
