@@ -1,7 +1,7 @@
 
 {
-	"model": {
-		"type": "minecraft:model",
-		"model": "mineiros-que-craftam:item/glock"
-	}
+  "model": {
+    "type": "minecraft:model",
+    "model": "mineiros-que-craftam:item/glock"
+  }
 }

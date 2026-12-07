@@ -37,7 +37,7 @@ public class HipsterSonhador extends Monster {
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
 
-        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.8D, false));
+        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.5D, false));
 
         this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 1.0D));
         this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, LivingEntity.class, 8.0F, 0.02F));

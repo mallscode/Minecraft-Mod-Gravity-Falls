@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "mineiros-que-craftam:block/moldura" },
+    "facing=east":  { "model": "mineiros-que-craftam:block/moldura", "y": 90 },
+    "facing=south": { "model": "mineiros-que-craftam:block/moldura", "y": 180 },
+    "facing=west":  { "model": "mineiros-que-craftam:block/moldura", "y": 270 }
+  }
+}

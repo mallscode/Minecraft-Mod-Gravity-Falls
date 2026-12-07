@@ -1,0 +1,24 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "mineiros-que-craftam:block/texture_moldura",
+		"particle": "mineiros-que-craftam:block/texture_moldura"
+	},
+	"elements": [
+		{
+			"from": [-9, 0, 15.75],
+			"to": [23.75, 27, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [14.75, 0, 14]},
+			"faces": {
+				"north": {"uv": [0, 0, 8, 7], "texture": "#0"},
+				"east": {"uv": [8, 1, 8.125, 8], "texture": "#0"},
+				"south": {"uv": [0, 7, 8, 14], "texture": "#0"},
+				"west": {"uv": [8, 8, 8.125, 15], "texture": "#0"},
+				"up": {"uv": [8, 0, 16, 0.125], "texture": "#0"},
+				"down": {"uv": [8, 0.5, 16, 0.625], "texture": "#0"}
+			}
+		}
+	]
+}
