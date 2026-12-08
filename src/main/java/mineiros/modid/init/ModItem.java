@@ -17,6 +17,7 @@ public class ModItem {
     public static Item FACA;
     public static Item GLOCK;
     public static Item MUNICAO; // 1. Variável da munição declarada
+    public static Item CRUCIFIXO;
 
     public static void registerModItems() {
         // --- 1. FACA ---
@@ -73,6 +74,18 @@ public class ModItem {
                 BuiltInRegistries.ITEM,
                 idMunicao,
                 new Item(new Item.Properties().setId(keyItemMunicao))
+        );
+
+        // --- 4. CRUCIFIXO ---
+        Identifier idCrucifixo = Identifier.fromNamespaceAndPath(MineirosQueCraftam.MOD_ID, "crucifixo");
+        ResourceKey<Item> keyItemCrucifixo = ResourceKey.create(Registries.ITEM, idCrucifixo);
+
+        CRUCIFIXO = Registry.register(
+                BuiltInRegistries.ITEM,
+                idCrucifixo,
+                new CrucifixoItem(new Item.Properties()
+                        .setId(keyItemCrucifixo)
+                        .durability(CrucifixoItem.TEMPO_MAXIMO_SEGUNDOS))
         );
     }
 }
