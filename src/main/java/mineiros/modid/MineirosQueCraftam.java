@@ -4,6 +4,7 @@ import mineiros.modid.blocks.Cadeado;
 import mineiros.modid.init.ModBlock;
 import mineiros.modid.init.ModEntityTypes;
 import mineiros.modid.init.ModItem;
+import mineiros.modid.init.ModSounds;
 import mineiros.modid.network.CadeadoUnlockPayload;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -24,6 +25,8 @@ public class MineirosQueCraftam implements ModInitializer {
 		ModEntityTypes.registerModEntityTypes();
 		ModEntityTypes.registerAttributes();
 		ModBlock.registerModBlocks();
+		ModSounds.registerSounds();
+
 
 		PayloadTypeRegistry.playC2S().register(CadeadoUnlockPayload.TYPE, CadeadoUnlockPayload.CODEC);
 

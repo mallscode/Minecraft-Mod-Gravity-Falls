@@ -14,7 +14,7 @@ public class CadeadoScreen extends Screen {
     private int digito1 = 0;
     private int digito2 = 0;
 
-    private static final int SENHA_CORRETA_1 = 7;
+    private static final int SENHA_CORRETA_1 = 2;
     private static final int SENHA_CORRETA_2 = 6;
 
     public CadeadoScreen(BlockPos pos) {

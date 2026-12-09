@@ -4,6 +4,7 @@ import mineiros.modid.MineirosQueCraftam;
 import mineiros.modid.blocks.Barreira;
 import mineiros.modid.blocks.Cadeado;
 import mineiros.modid.blocks.Moldura;
+import mineiros.modid.blocks.RitualBlock;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -20,6 +21,7 @@ public class ModBlock {
     public static Block BARREIRA;
     public static Block CADEADO;
     public static Block MOLDURA;
+    public static Block RITUAL_BLOCK;
 
     public static void registerModBlocks() {
         // --- 1. REGISTO DA BARREIRA ---
@@ -85,6 +87,27 @@ public class ModBlock {
                 BuiltInRegistries.ITEM,
                 idMoldura,
                 new BlockItem(MOLDURA, new Item.Properties().setId(keyItemMoldura))
+        );
+
+        // --- 4. REGISTO DO RITUAL_BLOCK ---
+        Identifier idRitual = Identifier.fromNamespaceAndPath(MineirosQueCraftam.MOD_ID, "ritual");
+        ResourceKey<Block> keyBlockRitual = ResourceKey.create(Registries.BLOCK, idRitual);
+        ResourceKey<Item> keyItemRitual = ResourceKey.create(Registries.ITEM, idRitual);
+
+        RITUAL_BLOCK = Registry.register(
+                BuiltInRegistries.BLOCK,
+                idRitual,
+                new RitualBlock(BlockBehaviour.Properties.of()
+                        .setId(keyBlockRitual)
+                        .destroyTime(1.5F)
+                        .sound(SoundType.STONE)
+                        .noOcclusion())
+        );
+
+        Registry.register(
+                BuiltInRegistries.ITEM,
+                idRitual,
+                new BlockItem(RITUAL_BLOCK, new Item.Properties().setId(keyItemRitual))
         );
     }
 }

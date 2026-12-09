@@ -1,9 +1,9 @@
 package mineiros.modid.client.mobs;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import mineiros.modid.MineirosQueCraftam;
 import mineiros.modid.entity.BillCypher;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
@@ -33,6 +33,15 @@ public class BillCypherRenderer extends MobRenderer<BillCypher, BillCypherRender
         super.extractRenderState(entity, state, partialTick);
         state.isAngry = entity.isAngry();
         state.isCritical = entity.isCritical();
+    }
+
+    @Override
+    protected void setupRotations(BillCypherRenderState state, PoseStack poseStack, float bodyRot, float scale) {
+        super.setupRotations(state, poseStack, bodyRot, scale);
+
+        if (state.isAngry || state.isCritical) {
+            poseStack.mulPose(Axis.YP.rotationDegrees(90.0F));
+        }
     }
 
     @Override

@@ -1,0 +1,15 @@
+{
+  "bill_cypher_laugh1": {
+    "sounds": [
+      "mineiros-que-craftam:bill_cypher_laugh1"
+    ]
+  },
+  "bill_cypher_ost1": {
+    "sounds": [
+      {
+        "name": "mineiros-que-craftam:bill_cypher_ost1",
+        "stream": true
+      }
+    ]
+  }
+}

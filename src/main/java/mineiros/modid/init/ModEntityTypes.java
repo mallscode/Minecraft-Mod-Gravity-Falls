@@ -3,6 +3,7 @@ package mineiros.modid.init;
 import mineiros.modid.MineirosQueCraftam;
 import mineiros.modid.entity.BillCypher;
 import mineiros.modid.entity.HipsterSonhador;
+import mineiros.modid.entity.OlhoVoadorEntity;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -21,6 +22,9 @@ public class ModEntityTypes {
     public static final EntityType<BillCypher> BILL_CYPHER = register("bill-cypher", EntityType.Builder.<BillCypher>of(BillCypher::new, MobCategory.MONSTER).sized(0.6f, 2.0f)
     );
 
+    public static final EntityType<OlhoVoadorEntity> OLHO_VOADOR = register("olho-voador", EntityType.Builder.<OlhoVoadorEntity>of(OlhoVoadorEntity::new, MobCategory.MONSTER).sized(0.6f, 2.0f)
+    );
+
     private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
         ResourceKey<EntityType<?>> key = ResourceKey.create(
                 Registries.ENTITY_TYPE,
@@ -37,6 +41,7 @@ public class ModEntityTypes {
     public static void registerAttributes() {
         FabricDefaultAttributeRegistry.register(HIPSTER_SONHADOR, HipsterSonhador.createHipsterSonhadorAttributes());
         FabricDefaultAttributeRegistry.register(BILL_CYPHER, BillCypher.createBillCypherAttributes());
+        FabricDefaultAttributeRegistry.register(OLHO_VOADOR, OlhoVoadorEntity.createOlhoVoadorAttributes());
     }
 
 

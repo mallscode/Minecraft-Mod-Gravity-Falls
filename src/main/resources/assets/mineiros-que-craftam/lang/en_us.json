@@ -4,5 +4,11 @@
   "block.mineiros-que-craftam.cadeado": "Padlock",
   "block.mineiros-que-craftam.barreira": "Barrier",
   "block.mineiros-que-craftam.moldura": "Frame",
-  "item.mineiros-que-craftam.municao": "Munição"
+  "item.mineiros-que-craftam.municao": "Munição",
+  "item.mineiros-que-craftam.pinheiro": "Pinheiro",
+  "item.mineiros-que-craftam.estrela": "Estrela",
+  "item.mineiros-que-craftam.cruz": "Cruz",
+  "item.mineiros-que-craftam.peixe": "Peixe",
+  "entity.mineiros-que-craftam.bill-cypher": "Bill Cypher",
+  "item.mineiros-que-craftam.facafoda": "Lâmina Sagrada"
 }

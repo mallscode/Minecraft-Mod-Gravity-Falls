@@ -3,6 +3,7 @@ package mineiros.modid.client;
 import mineiros.modid.blocks.Cadeado;
 import mineiros.modid.client.gui.CadeadoScreen;
 import mineiros.modid.client.mobs.*;
+import mineiros.modid.client.sound.BillBossMusic;
 import mineiros.modid.init.ModBlock;
 import mineiros.modid.init.ModEntityTypes;
 import net.fabricmc.api.ClientModInitializer;
@@ -26,5 +27,8 @@ public class MineirosQueCraftamClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntityTypes.BILL_CYPHER, BillCypherRenderer::new);
 		EntityRendererRegistry.register(ModEntityTypes.HIPSTER_SONHADOR, HipsterSonhadorRenderer::new);
 		Cadeado.openScreenAction = pos -> Minecraft.getInstance().setScreen(new CadeadoScreen(pos));
+		EntityModelLayerRegistry.registerModelLayer(OlhoVoadorModel.LAYER_LOCATION, OlhoVoadorModel::createBodyLayer);
+		EntityRendererRegistry.register(ModEntityTypes.OLHO_VOADOR, OlhoVoadorRenderer::new);
+		BillBossMusic.registrar();
 	}
 	}
